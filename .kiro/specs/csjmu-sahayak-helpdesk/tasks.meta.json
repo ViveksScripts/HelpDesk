@@ -1,0 +1,150 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Scaffold the Vite React project and install dependencies": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392693685
+      },
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392714459
+      }
+    ],
+    "1.2 Wire Tailwind v4 and strip boilerplate": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392695307
+      }
+    ],
+    "1.3 Create the router and layout shell with a temporary hero": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392695629
+      }
+    ],
+    "2.1 Build the chrome": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392695798
+      }
+    ],
+    "2.2 Build the shared primitives per the design system": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392695933
+      }
+    ],
+    "2.3 Stub the remaining six pages and register all routes": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392696097
+      }
+    ],
+    "3.1 Write the data modules": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392696268
+      }
+    ],
+    "3.2 Build the service card and listing page": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392696546
+      }
+    ],
+    "3.3 Build the service detail page": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392696690
+      }
+    ],
+    "4.1 Implement the matcher": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392696835
+      }
+    ],
+    "4.2 Build the chat bubble": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392697008
+      }
+    ],
+    "4.3 Assemble the Assistant page": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392697167
+      }
+    ],
+    "5.1 Implement ticket storage": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392697366
+      }
+    ],
+    "5.2 Build the request form": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392697685
+      }
+    ],
+    "5.3 Build the tracking page": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392697826
+      }
+    ],
+    "6.1 Assemble the Home page": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392697957
+      }
+    ],
+    "6.2 Build the Roadmap page": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392698109
+      }
+    ],
+    "7.1 Responsive and visual polish": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392698390
+      }
+    ],
+    "7.2 Clear the console": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392698535
+      }
+    ],
+    "7.3 Run the production build": [
+      {
+        "executionId": "d7e81e7a-0932-4bff-84d5-91c18d6f6847",
+        "chatSessionId": "sess_5f4dd4d0-fc78-4bc3-9a4b-bb4b066b9a4b",
+        "timestamp": 1785392698700
+      }
+    ]
+  }
+}
