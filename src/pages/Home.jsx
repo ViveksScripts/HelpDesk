@@ -69,11 +69,6 @@ function Home() {
             scholarships. Raise a request and track it, without standing in a
             single queue.
           </p>
-          <p className="mt-4 text-blue-100/90">
-            Students lose whole mornings moving between counters for answers
-            that never needed a counter. Sahayak replaces that physical queue
-            with a self-serve portal you can use from your phone.
-          </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/assistant"
@@ -103,7 +98,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="-mt-8 sm:-mt-10 relative px-2 sm:px-6">
+      <section className="mt-6 sm:mt-8 relative px-2 sm:px-6">
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
           <SearchBar
             value={query}
