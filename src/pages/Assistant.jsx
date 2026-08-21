@@ -63,14 +63,17 @@ function Assistant() {
     setTyping(true)
 
     if (timerRef.current) clearTimeout(timerRef.current)
-    timerRef.current = setTimeout(() => {
+    timerRef.current = setTimeout(async () => {
       timerRef.current = null
       if (!mountedRef.current) return // never update state after teardown
 
       // Admin-published department info takes priority over static knowledge.
       const dept = detectDepartment(text)
       if (dept) {
-        const record = getDepartment(dept.id)
+        // Typing indicator stays visible while the remote record is fetched.
+        // getDepartment never rejects: it resolves to null on error.
+        const record = await getDepartment(dept.id)
+        if (!mountedRef.current) return // resolved after teardown, drop it
         const reply = hasAnyData(record)
           ? departmentReply('b' + turn, dept, record)
           : {

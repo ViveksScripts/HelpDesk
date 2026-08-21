@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Env (keep .env.example committed)
+.env
+.env.*
+!.env.example
+
 # Vercel
 .vercel
 

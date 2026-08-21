@@ -1,6 +1,8 @@
-// localStorage-backed department info store. All access is guarded so broken
-// or unavailable localStorage degrades to an empty map instead of throwing.
-const STORAGE_KEY = 'shd_departments'
+// Supabase-backed department info store. Reads go through the `departments`
+// table (read-only for the anon key); writes go through the `save_department`
+// RPC, which verifies admin credentials server-side. Every access is guarded so
+// a missing/broken Supabase config degrades instead of throwing.
+import { supabase, isSupabaseConfigured, SUPABASE_NOT_CONFIGURED } from './supabaseClient.js'
 
 export const DEPARTMENTS = [
   {
@@ -32,25 +34,20 @@ const FIELDS = [
   'notice',
 ]
 
-function readMap() {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (!raw) return {}
-    const parsed = JSON.parse(raw)
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}
-  } catch {
-    return {}
-  }
+// camelCase record key -> snake_case column name.
+const COLUMNS = {
+  departmentName: 'department_name',
+  admissionStart: 'admission_start',
+  admissionEnd: 'admission_end',
+  admissionFee: 'admission_fee',
+  courseFee: 'course_fee',
+  officeTiming: 'office_timing',
+  contactNumber: 'contact_number',
+  documents: 'documents',
+  notice: 'notice',
 }
 
-function writeMap(map) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(map))
-    return true
-  } catch {
-    return false
-  }
-}
+const SELECT_COLUMNS = FIELDS.map((key) => COLUMNS[key]).join(', ')
 
 function normalise(record) {
   const out = {}
@@ -61,18 +58,72 @@ function normalise(record) {
   return out
 }
 
-export function getDepartment(id) {
-  const map = readMap()
-  const record = map[id]
-  if (!record || typeof record !== 'object') return null
-  return normalise(record)
+// Async: reads the row from Supabase and maps it back to the camelCase shape
+// the UI already expects. Returns null when unconfigured, missing or on error.
+export async function getDepartment(id) {
+  if (!supabase) return null
+  if (!id) return null
+
+  try {
+    const { data, error } = await supabase
+      .from('departments')
+      .select(SELECT_COLUMNS)
+      .eq('id', id)
+      .maybeSingle()
+
+    if (error) {
+      console.error('[departments] failed to load "' + id + '":', error.message)
+      return null
+    }
+    if (!data) return null
+
+    const record = {}
+    FIELDS.forEach((key) => {
+      record[key] = data[COLUMNS[key]]
+    })
+    return normalise(record)
+  } catch (err) {
+    console.error('[departments] failed to load "' + id + '":', err)
+    return null
+  }
 }
 
-export function saveDepartment(id, record) {
-  const map = readMap()
-  map[id] = normalise(record)
-  writeMap(map)
-  return map[id]
+// Writes via the security-definer RPC. `credentials` is { username, password }.
+// Resolves to { ok: true } or { ok: false, message }.
+export async function saveDepartmentRemote(credentials, id, record) {
+  if (!isSupabaseConfigured || !supabase) {
+    return { ok: false, message: SUPABASE_NOT_CONFIGURED }
+  }
+
+  const username = (credentials && credentials.username) || ''
+  const password = (credentials && credentials.password) || ''
+  if (!username || !password) {
+    return { ok: false, message: 'Invalid credentials' }
+  }
+
+  const values = normalise(record)
+
+  try {
+    const { error } = await supabase.rpc('save_department', {
+      p_username: username,
+      p_password: password,
+      p_id: id,
+      p_department_name: values.departmentName,
+      p_admission_start: values.admissionStart,
+      p_admission_end: values.admissionEnd,
+      p_admission_fee: values.admissionFee,
+      p_course_fee: values.courseFee,
+      p_office_timing: values.officeTiming,
+      p_contact_number: values.contactNumber,
+      p_documents: values.documents,
+      p_notice: values.notice,
+    })
+
+    if (error) return { ok: false, message: error.message || 'Could not save. Please try again.' }
+    return { ok: true }
+  } catch (err) {
+    return { ok: false, message: (err && err.message) || 'Could not save. Please try again.' }
+  }
 }
 
 export function hasAnyData(record) {
