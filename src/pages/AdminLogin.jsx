@@ -4,7 +4,7 @@ import { LogIn, ArrowRight } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
 import { DEPARTMENTS } from '../lib/departments.js'
 import { supabase, isSupabaseConfigured, SUPABASE_NOT_CONFIGURED } from '../lib/supabaseClient.js'
-import { setAdminSession, isAdminAuthed } from '../lib/adminSession.js'
+import { setAdminSession, isAdminAuthed, onAdminSessionChange } from '../lib/adminSession.js'
 
 function AdminLogin() {
   const navigate = useNavigate()
@@ -19,8 +19,12 @@ function AdminLogin() {
   const mountedRef = useRef(true)
   useEffect(() => {
     mountedRef.current = true
+    const unsubscribe = onAdminSessionChange(() => {
+      if (mountedRef.current) setAuthed(isAdminAuthed())
+    })
     return () => {
       mountedRef.current = false
+      unsubscribe()
     }
   }, [])
 

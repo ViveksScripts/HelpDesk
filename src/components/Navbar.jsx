@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { GraduationCap, Menu, Shield, X } from 'lucide-react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { GraduationCap, LogOut, Menu, Shield, X } from 'lucide-react'
+import { clearAdminSession, isAdminAuthed, onAdminSessionChange } from '../lib/adminSession.js'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -11,12 +12,27 @@ const links = [
 
 function Navbar() {
   const [open, setOpen] = useState(false)
+  const [authed, setAuthed] = useState(() => isAdminAuthed())
   const { pathname } = useLocation()
+  const navigate = useNavigate()
 
   // close the mobile panel whenever the route changes
   useEffect(() => {
     setOpen(false)
+    setAuthed(isAdminAuthed())
   }, [pathname])
+
+  useEffect(() => {
+    return onAdminSessionChange(() => {
+      setAuthed(isAdminAuthed())
+    })
+  }, [])
+
+  function handleLogout() {
+    clearAdminSession()
+    setOpen(false)
+    navigate('/admin', { replace: true })
+  }
 
   const linkClass = ({ isActive }) =>
     `px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
@@ -71,12 +87,23 @@ function Navbar() {
               <Shield className="w-4 h-4" />
               Admin
             </NavLink>
-            <Link
-              to="/new-request"
-              className="hidden md:inline-flex bg-blue-600 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-blue-700 transition-colors"
-            >
-              Raise Request
-            </Link>
+            {authed ? (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"
+              >
+                <LogOut className="w-4 h-4" />
+                Logout
+              </button>
+            ) : (
+              <Link
+                to="/new-request"
+                className="hidden md:inline-flex bg-blue-600 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-blue-700 transition-colors"
+              >
+                Raise Request
+              </Link>
+            )}
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -105,12 +132,23 @@ function Navbar() {
               <Shield className="w-4 h-4" />
               Admin
             </NavLink>
-            <Link
-              to="/new-request"
-              className="block text-center bg-blue-600 text-white rounded-xl px-5 py-3 font-medium hover:bg-blue-700 transition-colors"
-            >
-              Raise Request
-            </Link>
+            {authed ? (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="w-full flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"
+              >
+                <LogOut className="w-4 h-4" />
+                Logout
+              </button>
+            ) : (
+              <Link
+                to="/new-request"
+                className="block text-center bg-blue-600 text-white rounded-xl px-5 py-3 font-medium hover:bg-blue-700 transition-colors"
+              >
+                Raise Request
+              </Link>
+            )}
           </div>
         )}
       </nav>
