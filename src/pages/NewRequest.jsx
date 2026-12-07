@@ -13,8 +13,7 @@ const errorInputClass =
 function validate(values) {
   const errors = {}
   if (!values.name.trim()) errors.name = 'Please enter your full name.'
-  if (!values.enrollment.trim()) errors.enrollment = 'Please enter your enrollment number.'
-  else if (values.enrollment.trim().length < 6)
+  if (values.enrollment.trim() && values.enrollment.trim().length < 6)
     errors.enrollment = 'Enrollment number must be at least 6 characters.'
   if (!values.category) errors.category = 'Please select a service category.'
   if (!values.description.trim()) errors.description = 'Please describe your issue.'
@@ -139,7 +138,7 @@ function NewRequest() {
 
             <div>
               <label htmlFor="enrollment" className="block font-medium text-slate-900">
-                Enrollment number
+                Enrollment number <span className="text-sm font-normal text-slate-400">(optional)</span>
               </label>
               <input
                 id="enrollment"
