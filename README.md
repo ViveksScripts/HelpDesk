@@ -5,7 +5,7 @@ offices for the same handful of questions, students get self-serve answers from 
 assistant, per-service document checklists and step lists, and support requests that
 produce a trackable ticket ID. Department staff can publish current admission dates, fees,
 timings and notices from a simple admin form, and the assistant serves those values back to
-students. Live: https://helpdesk-blond-tau.vercel.app
+students. Live: campusassistance.vercel.app
 
 ## Stack
 
